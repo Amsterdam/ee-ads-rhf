@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   Field,
   Label,
@@ -35,13 +29,12 @@ export type DateControlProps<TFieldValues extends FieldValues> =
       hideErrorMessage?: boolean;
       shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
       registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-      attributes?: ComponentPropsWithoutRef<'input'>;
     };
 
 // This interface allows us to use a generic type argument in parent components
 // to specify the shape of the form value
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-interface DateControlComponent extends ForwardRefExoticComponent<any> {
+interface DateControlComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: DateControlProps<TFieldValues> & {
       ref?: Ref<HTMLInputElement>;

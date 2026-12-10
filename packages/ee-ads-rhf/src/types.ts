@@ -6,11 +6,6 @@ export type FormControlBase<TFieldValues extends FieldValues = FieldValues> = {
   label?: string;
   description?: string | ReactElement;
   registerOptions?: RegisterOptions<TFieldValues, FieldPath<TFieldValues>>;
-  testId?: string;
-  rules?: Omit<
-    RegisterOptions<TFieldValues, FieldPath<TFieldValues>>,
-    'valueAsNumber' | 'valueAsDate' | 'setValueAs' | 'disabled'
-  >;
   inFieldSet?: boolean;
 };
 

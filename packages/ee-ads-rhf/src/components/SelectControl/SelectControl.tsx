@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   ErrorMessage,
   Field,
@@ -38,11 +32,10 @@ export type SelectControlProps<TFieldValues extends FieldValues> = SelectProps &
     hideErrorMessage?: boolean;
     shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
     registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-    attributes?: ComponentPropsWithoutRef<'select'>;
   };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-interface SelectControlComponent extends ForwardRefExoticComponent<any> {
+interface SelectControlComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: SelectControlProps<TFieldValues> & {
       ref?: Ref<HTMLSelectElement>;

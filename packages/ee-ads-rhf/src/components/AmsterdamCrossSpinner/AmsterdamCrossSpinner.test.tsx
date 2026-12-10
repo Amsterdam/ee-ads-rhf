@@ -1,19 +1,28 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { AmsterdamCrossSpinner } from '../../index';
 
 describe('AmsterdamCrossSpinner', () => {
-  it('renders three spinner icons', () => {
-    const { container } = render(<AmsterdamCrossSpinner />);
+  it('is a status with a default label for screen readers', () => {
+    render(<AmsterdamCrossSpinner />);
 
-    expect(container.querySelectorAll('svg')).toHaveLength(3);
+    expect(screen.getByRole('status')).toHaveTextContent('Bezig met laden');
   });
 
-  it('hides the decorative spinner from assistive technology', () => {
+  it('uses the given label', () => {
+    render(<AmsterdamCrossSpinner label="De pagina wordt geladen" />);
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'De pagina wordt geladen',
+    );
+  });
+
+  it('renders three crosses, hidden from assistive technology', () => {
     const { container } = render(<AmsterdamCrossSpinner />);
+    const svgs = container.querySelectorAll('svg');
 
-    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
-
-    container.querySelectorAll('svg').forEach((svg) => {
+    expect(svgs).toHaveLength(3);
+    expect(svgs[0].parentElement).toHaveAttribute('aria-hidden', 'true');
+    svgs.forEach((svg) => {
       expect(svg).toHaveAttribute('focusable', 'false');
     });
   });
@@ -24,5 +33,12 @@ describe('AmsterdamCrossSpinner', () => {
     container.querySelectorAll('svg').forEach((svg, index) => {
       expect(svg.style.animationDelay).toBe(`${index * 0.75}s`);
     });
+  });
+
+  it('passes className and other props on', () => {
+    render(<AmsterdamCrossSpinner className="custom" data-testid="spin" />);
+
+    expect(screen.getByTestId('spin')).toHaveClass('custom');
+    expect(screen.getByTestId('spin')).toHaveAttribute('role', 'status');
   });
 });

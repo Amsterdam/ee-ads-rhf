@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   Controller,
   Path,
@@ -35,11 +29,10 @@ export type CheckboxControlProps<TFieldValues extends FieldValues> =
       hideErrorMessage?: boolean;
       shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
       registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-      attributes?: ComponentPropsWithoutRef<'input'>;
     };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-interface CheckboxControlComponent extends ForwardRefExoticComponent<any> {
+interface CheckboxControlComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: CheckboxControlProps<TFieldValues> & {
       ref?: Ref<HTMLInputElement>;

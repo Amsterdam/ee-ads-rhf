@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   Controller,
   FieldValues,
@@ -33,13 +27,12 @@ export type CheckboxControlGroupProps<
     hideErrorMessage?: boolean;
     shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
     registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-    attributes?: ComponentPropsWithoutRef<'input'>;
     // By default this component uses a grid system with 1 column
     columns?: number;
   };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-interface CheckboxControlGroupComponent extends ForwardRefExoticComponent<any> {
+interface CheckboxControlGroupComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: CheckboxControlGroupProps<TFieldValues> & {
       ref?: Ref<HTMLInputElement>;

@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   ErrorMessage,
   Field,
@@ -32,12 +26,10 @@ export type FileInputControlProps<TFieldValues extends FieldValues> =
       hideErrorMessage?: boolean;
       shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
       registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-      attributes?: ComponentPropsWithoutRef<'input'>;
     };
 
-interface FileInputControlComponent
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  extends ForwardRefExoticComponent<any> {
+interface FileInputControlComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: FileInputControlProps<TFieldValues> & {
       ref?: Ref<HTMLInputElement>;

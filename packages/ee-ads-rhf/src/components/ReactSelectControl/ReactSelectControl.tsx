@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   Controller,
   Path,
@@ -25,28 +19,27 @@ import { FormControlBase, SelectOption } from '../../types';
 import { SelectInstance } from 'react-select';
 
 export type ReactSelectControlProps<TFieldValues extends FieldValues> =
-  FormControlBase<TFieldValues> &
-    ComponentPropsWithoutRef<'div'> & {
-      label: string;
-      description?: React.ReactNode;
-      options?: SelectOption[];
-      isMulti?: boolean;
-      required?: boolean;
-      disabled?: boolean;
-      wrapperProps?: ComponentPropsWithoutRef<'div'>;
-      hideFieldError?: boolean;
-      hideErrorMessage?: boolean;
-      inputProps?: Omit<
-        ComponentPropsWithoutRef<typeof SelectInput>,
-        'value' | 'onChange' | 'options'
-      >;
-      shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
-      registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-    };
+  FormControlBase<TFieldValues> & {
+    id?: string;
+    label: string;
+    description?: React.ReactNode;
+    options?: SelectOption[];
+    isMulti?: boolean;
+    required?: boolean;
+    disabled?: boolean;
+    wrapperProps?: ComponentPropsWithoutRef<'div'>;
+    hideFieldError?: boolean;
+    hideErrorMessage?: boolean;
+    inputProps?: Omit<
+      ComponentPropsWithoutRef<typeof SelectInput>,
+      'value' | 'onChange' | 'options'
+    >;
+    shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
+    registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
+  };
 
-interface ReactSelectControlComponent
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  extends ForwardRefExoticComponent<any> {
+interface ReactSelectControlComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: ReactSelectControlProps<TFieldValues> & {
       ref?: Ref<HTMLInputElement>;

@@ -9,8 +9,15 @@ const meta = {
     docs: {
       description: {
         component:
-          'A decorative loading spinner with three animated Amsterdam crosses. Styling is bundled with the component. The spinner is hidden from assistive technology; provide an accessible loading message separately.',
+          'A loading spinner with three animated Amsterdam crosses. Styling is bundled with the component. It is a `role="status"` live region: screen readers announce the `label`, and the crosses themselves are hidden from assistive technology.',
       },
+    },
+  },
+  argTypes: {
+    label: {
+      control: 'text',
+      table: { defaultValue: { summary: 'Bezig met laden' } },
+      description: 'What is loading, announced to screen readers.',
     },
   },
   tags: ['autodocs'],
