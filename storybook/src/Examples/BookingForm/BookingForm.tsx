@@ -91,7 +91,7 @@ const BookingForm = () => {
       <PageHeader className="ams-mb-xl" />
       {form.formState.isSubmitting && !isSubmitted && (
         <LoadingOverlay>
-          <AmsterdamCrossSpinner />
+          <AmsterdamCrossSpinner label="Bezig met verzenden" />
         </LoadingOverlay>
       )}
       <FormProvider {...form}>
