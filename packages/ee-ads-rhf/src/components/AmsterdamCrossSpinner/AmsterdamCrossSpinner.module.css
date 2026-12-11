@@ -1,3 +1,13 @@
+.visuallyHidden {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  user-select: none;
+  white-space: nowrap;
+}
+
 .svgContainer {
   display: flex;
   flex-direction: column;
@@ -21,5 +31,11 @@
   }
   100% {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cross {
+    animation-duration: 12s;
   }
 }

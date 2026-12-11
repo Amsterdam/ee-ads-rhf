@@ -1,8 +1,23 @@
+import { HTMLAttributes } from 'react';
 import styles from './AmsterdamCrossSpinner.module.css';
 
-export const AmsterdamCrossSpinner = () => (
-  <div aria-hidden="true">
-    <div className={styles.svgContainer}>
+export type AmsterdamCrossSpinnerProps = HTMLAttributes<HTMLDivElement> & {
+  /** What is loading, announced to screen readers. */
+  label?: string;
+};
+
+/**
+ * A loading spinner: the three crosses of Amsterdam, turning one after the
+ * other.
+ */
+export const AmsterdamCrossSpinner = ({
+  label = 'Bezig met laden',
+  ...restProps
+}: AmsterdamCrossSpinnerProps) => (
+  <div role="status" {...restProps}>
+    {/* Text content, not aria-label, so the live region gets announced */}
+    <span className={styles.visuallyHidden}>{label}</span>
+    <div className={styles.svgContainer} aria-hidden="true">
       {[0, 1, 2].map((index) => (
         <svg
           key={index}

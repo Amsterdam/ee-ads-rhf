@@ -1,0 +1,276 @@
+.root {
+  --ttt-red: #ec1c24;
+  --ttt-mark-color: #333;
+  --ttt-grid-color: rgba(0, 0, 0, 0.08);
+
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  user-select: none;
+}
+
+.dark {
+  --ttt-mark-color: #e0e0e0;
+  --ttt-grid-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .auto {
+    --ttt-mark-color: #e0e0e0;
+    --ttt-grid-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.board {
+  border-radius: 8px;
+  display: grid;
+  gap: 10%;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  height: var(--ttt-size);
+  overflow: hidden;
+  position: relative;
+  width: var(--ttt-size);
+}
+
+/* Grid lines */
+.grid::before,
+.grid::after {
+  animation: grid-fade var(--ttt-duration) infinite;
+  background: var(--ttt-grid-color);
+  content: '';
+  opacity: 0;
+  position: absolute;
+  z-index: 0;
+}
+
+.grid::before {
+  box-shadow: calc(var(--ttt-size) / 3 + 1px) 0 0 var(--ttt-grid-color);
+  height: 100%;
+  left: calc(33.33% - 1px);
+  width: 2px;
+}
+
+.grid::after {
+  box-shadow: 0 calc(var(--ttt-size) / 3 + 1px) 0 var(--ttt-grid-color);
+  height: 2px;
+  top: calc(33.33% - 1px);
+  width: 100%;
+}
+
+.cell {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+
+.x {
+  height: calc(var(--ttt-size) / 6);
+  opacity: 0;
+  position: relative;
+  transform-origin: center;
+  width: calc(var(--ttt-size) / 6);
+}
+
+.x::before,
+.x::after {
+  background-color: var(--ttt-red);
+  border-radius: 2px;
+  content: '';
+  height: calc(var(--ttt-size) / 28);
+  left: 0;
+  position: absolute;
+  top: 50%;
+  width: 100%;
+}
+
+.x::before {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.x::after {
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.o {
+  border: calc(var(--ttt-size) / 28) solid var(--ttt-mark-color);
+  border-radius: 50%;
+  box-sizing: border-box;
+  height: calc(var(--ttt-size) / 6.5);
+  opacity: 0;
+  width: calc(var(--ttt-size) / 6.5);
+}
+
+.x1 {
+  animation: cheer-x1 var(--ttt-duration) infinite;
+}
+
+.x2 {
+  animation: cheer-x2 var(--ttt-duration) infinite;
+}
+
+.x3 {
+  animation: cheer-x3 var(--ttt-duration) infinite;
+}
+
+.o1 {
+  animation: fall-o1 var(--ttt-duration) infinite;
+}
+
+.o2 {
+  animation: fall-o2 var(--ttt-duration) infinite;
+}
+
+/* Show the finished board without movement */
+@media (prefers-reduced-motion: reduce) {
+  .grid::before,
+  .grid::after,
+  .x,
+  .o {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@keyframes cheer-x1 {
+  0%,
+  10% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  11%,
+  66% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70%,
+  78%,
+  86% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  74%,
+  82%,
+  90% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes cheer-x2 {
+  0%,
+  27% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  28%,
+  66% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70%,
+  78%,
+  86% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  74%,
+  82%,
+  90% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes cheer-x3 {
+  0%,
+  45% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  46%,
+  66% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70%,
+  78%,
+  86% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  74%,
+  82%,
+  90% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes fall-o1 {
+  0%,
+  18% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  19%,
+  62% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1) translateY(calc(var(--ttt-size) * 1.07)) rotate(45deg);
+  }
+}
+
+@keyframes fall-o2 {
+  0%,
+  36% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  37%,
+  62% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1) translateY(calc(var(--ttt-size) * 1.07)) rotate(-45deg);
+  }
+}
+
+@keyframes grid-fade {
+  0%,
+  1% {
+    opacity: 0;
+  }
+  4%,
+  90% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}

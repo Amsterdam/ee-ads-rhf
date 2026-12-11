@@ -97,19 +97,39 @@ const Home = () => {
 
 For more examples check out the [project storybook](https://amsterdam.github.io/ee-ads-rhf/).
 
-### AmsterdamCrossSpinner
+### Loaders
 
-Use the decorative spinner to indicate loading:
+Two loaders indicate that something is loading. Their styling is bundled with
+the component; no separate CSS import is needed.
+
+Both are a `role="status"` live region that announces their `label` to screen
+readers (default: "Bezig met laden"), so you don't need a separate loading
+message. Don't wrap them in another status region. Other `div` props, such as
+`className`, are passed on, so you can position them yourself.
+
+#### AmsterdamCrossSpinner
+
+Three turning Amsterdam crosses. The label is only for screen readers.
 
 ```tsx
 import { AmsterdamCrossSpinner } from '@amsterdam/ee-ads-rhf';
 
-<AmsterdamCrossSpinner />;
+<AmsterdamCrossSpinner label="De pagina wordt geladen" />;
 ```
 
-The styling is bundled with the component; no separate CSS import is needed.
-The spinner is hidden from assistive technology, so provide an accessible loading
-message separately.
+#### AmsterdamTicTacToeLoader
+
+A game of tic-tac-toe, won by three Amsterdam crosses. The label is shown below
+the board.
+
+```tsx
+import { AmsterdamTicTacToeLoader } from '@amsterdam/ee-ads-rhf';
+
+<AmsterdamTicTacToeLoader label="Bezig met verzenden" size={100} />;
+```
+
+It also accepts `duration`, `showGrid` and `theme` (`'light'`, `'dark'` or
+`'auto'`).
 
 ## How to use this repo?
 
