@@ -18,6 +18,9 @@ import { ReactSelectValue } from './types';
 import { FormControlBase, SelectOption } from '../../types';
 import { SelectInstance } from 'react-select';
 
+export type ReactSelectControlRef =
+  SelectInstance<SelectOption, false> | SelectInstance<SelectOption, true>;
+
 export type ReactSelectControlProps<TFieldValues extends FieldValues> =
   FormControlBase<TFieldValues> & {
     id?: string;
@@ -42,7 +45,7 @@ interface ReactSelectControlComponent {
   displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: ReactSelectControlProps<TFieldValues> & {
-      ref?: Ref<SelectInstance<SelectOption> | null>;
+      ref?: Ref<ReactSelectControlRef | null>;
     },
   ): ReactElement | null;
 }
@@ -67,7 +70,7 @@ export const ReactSelectControl = forwardRef(function ReactSelectControl<
     shouldShow = true,
     inFieldSet,
   }: ReactSelectControlProps<TFieldValues>,
-  ref: Ref<SelectInstance<SelectOption> | null>,
+  ref: Ref<ReactSelectControlRef | null>,
 ) {
   const { control, watch } = useFormContext<TFieldValues>();
   const isVisible =

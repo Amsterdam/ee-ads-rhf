@@ -327,4 +327,17 @@ describe('ReactSelectControl', () => {
     expect(typeof ref.current?.focus).toBe('function');
     expect(typeof ref.current?.clearValue).toBe('function');
   });
+
+  it('forwards a multi-select ref to the react-select instance', () => {
+    const ref = createRef<SelectInstance<SelectOption, true> | null>();
+
+    render(
+      <Wrapper>
+        <ReactSelectControl name="color" label="Colors" isMulti ref={ref} />
+      </Wrapper>,
+    );
+
+    expect(ref.current).not.toBeNull();
+    expect(ref.current?.props.isMulti).toBe(true);
+  });
 });
