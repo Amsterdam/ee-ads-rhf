@@ -26,6 +26,20 @@ describe('SelectInput', () => {
     expect(screen.getByText('One')).toBeInTheDocument();
   });
 
+  it('merges a custom className with its own container class', () => {
+    const { container } = render(
+      <SelectInput
+        options={[]}
+        ref={ref}
+        onChange={vi.fn()}
+        className="custom"
+      />,
+    );
+
+    const selectContainer = container.querySelector('.custom');
+    expect(selectContainer).toHaveClass('react-select__container');
+  });
+
   it('calls onChange when a new option is selected', async () => {
     const handleChange = vi.fn();
     render(

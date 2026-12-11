@@ -103,9 +103,9 @@ describe('Examples / ContactForm', () => {
     fireEvent.click(screen.getByLabelText(/nieuwsbrieven/i));
     fireEvent.click(screen.getByRole('button', { name: /verzenden/i }));
 
-    expect(
-      screen.getByRole('status', { name: /bezig met verzenden/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(
+      /bezig met verzenden/i,
+    );
 
     // Let the fake API call finish *inside* act
     await act(async () => {
