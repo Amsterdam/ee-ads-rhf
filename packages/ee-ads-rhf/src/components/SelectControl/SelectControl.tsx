@@ -20,9 +20,7 @@ import clsx from 'clsx';
 
 // Merge design-system and react-hook-form types
 export type SelectControlProps<TFieldValues extends FieldValues> = SelectProps &
-  FormControlBase<TFieldValues> &
-  // This component is wrapped in a `<Field>` component, which returns a `div`
-  ComponentPropsWithoutRef<'div'> & {
+  FormControlBase<TFieldValues> & {
     options:
       | { group: string; options: { label: string; value: string }[] }[]
       | { label: string; value: string }[]

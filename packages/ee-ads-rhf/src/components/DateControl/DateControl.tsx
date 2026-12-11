@@ -21,9 +21,7 @@ import { FormControlBase } from '../../types';
 // Merge design-system and react-hook-form types
 export type DateControlProps<TFieldValues extends FieldValues> =
   DateInputProps &
-    FormControlBase<TFieldValues> &
-    // This component is wrapped in a `<Field>` component, which returns a `div`
-    ComponentPropsWithoutRef<'div'> & {
+    FormControlBase<TFieldValues> & {
       wrapperProps?: ComponentPropsWithoutRef<'div'>;
       hideFieldError?: boolean;
       hideErrorMessage?: boolean;
