@@ -42,7 +42,7 @@ interface ReactSelectControlComponent {
   displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: ReactSelectControlProps<TFieldValues> & {
-      ref?: Ref<HTMLInputElement>;
+      ref?: Ref<SelectInstance<SelectOption> | null>;
     },
   ): ReactElement | null;
 }

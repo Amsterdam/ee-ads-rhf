@@ -41,4 +41,12 @@ describe('AmsterdamCrossSpinner', () => {
     expect(screen.getByTestId('spin')).toHaveClass('custom');
     expect(screen.getByTestId('spin')).toHaveAttribute('role', 'status');
   });
+
+  it('hides the label visually with its own bundled class', () => {
+    render(<AmsterdamCrossSpinner label="Laden" />);
+
+    const label = screen.getByText('Laden');
+    expect(label.className).toMatch(/visuallyHidden/);
+    expect(label).not.toHaveClass('ams-visually-hidden');
+  });
 });

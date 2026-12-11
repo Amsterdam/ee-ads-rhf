@@ -6,7 +6,9 @@ import {
   SubmitHandler,
   useForm,
 } from 'react-hook-form';
-import { ReactNode } from 'react';
+import { createRef, ReactNode } from 'react';
+import { SelectInstance } from 'react-select';
+import { SelectOption } from '../../types';
 import { FormProvider } from '../FormProvider/FormProvider';
 import { ReactSelectControl } from './ReactSelectControl';
 
@@ -303,5 +305,26 @@ describe('ReactSelectControl', () => {
     // Toggle checkbox - field should disappear
     await user.click(screen.getByLabelText('Toggle field'));
     expect(screen.queryByLabelText(/Favorite color/i)).not.toBeInTheDocument();
+  });
+
+  it('forwards a ref to the react-select instance', () => {
+    const ref = createRef<SelectInstance<SelectOption> | null>();
+    const inputRef = createRef<HTMLInputElement>();
+
+    render(
+      <Wrapper>
+        <ReactSelectControl name="color" label="Color" ref={ref} />
+        <ReactSelectControl
+          name="color"
+          label="Other color"
+          // @ts-expect-error the ref is the select instance, not an input
+          ref={inputRef}
+        />
+      </Wrapper>,
+    );
+
+    expect(ref.current).not.toBeNull();
+    expect(typeof ref.current?.focus).toBe('function');
+    expect(typeof ref.current?.clearValue).toBe('function');
   });
 });

@@ -16,7 +16,7 @@ export const AmsterdamCrossSpinner = ({
 }: AmsterdamCrossSpinnerProps) => (
   <div role="status" {...restProps}>
     {/* Text content, not aria-label, so the live region gets announced */}
-    <span className="ams-visually-hidden">{label}</span>
+    <span className={styles.visuallyHidden}>{label}</span>
     <div className={styles.svgContainer} aria-hidden="true">
       {[0, 1, 2].map((index) => (
         <svg
