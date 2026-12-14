@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   Controller,
   Path,
@@ -32,12 +26,10 @@ export type TextInputControlProps<TFieldValues extends FieldValues> =
       hideErrorMessage?: boolean;
       shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
       registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-      attributes?: ComponentPropsWithoutRef<'input'>;
     };
 
-interface TextInputControlComponent
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  extends ForwardRefExoticComponent<any> {
+interface TextInputControlComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: TextInputControlProps<TFieldValues> & {
       ref?: Ref<HTMLInputElement>;

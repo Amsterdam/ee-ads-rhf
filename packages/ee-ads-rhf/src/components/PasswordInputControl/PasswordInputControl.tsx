@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   ErrorMessage,
   Field,
@@ -32,12 +26,10 @@ export type PasswordInputControlProps<TFieldValues extends FieldValues> =
       hideErrorMessage?: boolean;
       shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
       registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-      attributes?: ComponentPropsWithoutRef<'input'>;
     };
 
-interface PasswordInputControlComponent
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  extends ForwardRefExoticComponent<any> {
+interface PasswordInputControlComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: PasswordInputControlProps<TFieldValues> & {
       ref?: Ref<HTMLInputElement>;

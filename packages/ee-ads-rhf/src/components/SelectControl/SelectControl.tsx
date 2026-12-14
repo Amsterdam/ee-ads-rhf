@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   ErrorMessage,
   Field,
@@ -26,9 +20,7 @@ import clsx from 'clsx';
 
 // Merge design-system and react-hook-form types
 export type SelectControlProps<TFieldValues extends FieldValues> = SelectProps &
-  FormControlBase<TFieldValues> &
-  // This component is wrapped in a `<Field>` component, which returns a `div`
-  ComponentPropsWithoutRef<'div'> & {
+  FormControlBase<TFieldValues> & {
     options:
       | { group: string; options: { label: string; value: string }[] }[]
       | { label: string; value: string }[]
@@ -38,11 +30,10 @@ export type SelectControlProps<TFieldValues extends FieldValues> = SelectProps &
     hideErrorMessage?: boolean;
     shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
     registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-    attributes?: ComponentPropsWithoutRef<'select'>;
   };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-interface SelectControlComponent extends ForwardRefExoticComponent<any> {
+interface SelectControlComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: SelectControlProps<TFieldValues> & {
       ref?: Ref<HTMLSelectElement>;

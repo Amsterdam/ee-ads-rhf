@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   Controller,
   type FieldValues,
@@ -32,13 +26,12 @@ export type TextAreaControlProps<TFieldValues extends FieldValues> =
       hideErrorMessage?: boolean;
       shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
       registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-      attributes?: ComponentPropsWithoutRef<'textarea'>;
     };
 
 // This interface allows us to use a generic type argum/ent in parent
 // components to specify the shape of the form value
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-interface TextAreaControlComponent extends ForwardRefExoticComponent<any> {
+interface TextAreaControlComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: TextAreaControlProps<TFieldValues> & {
       ref?: Ref<HTMLTextAreaElement>;

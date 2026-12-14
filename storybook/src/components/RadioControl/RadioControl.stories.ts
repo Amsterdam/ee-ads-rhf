@@ -55,11 +55,6 @@ const meta = {
       description:
         'Whether to render tshe field, useful for conditional form elements',
     },
-    attributes: {
-      control: 'object',
-      description:
-        'Generic input props, for example, `className`, to apply to the design-system form field component',
-    },
   },
 } satisfies Meta<typeof RadioControl>;
 

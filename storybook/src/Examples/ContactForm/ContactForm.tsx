@@ -9,6 +9,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import {
+  AmsterdamTicTacToeLoader,
   CheckboxControlGroup,
   FormProvider,
   mapErrorsToAlert,
@@ -18,7 +19,6 @@ import {
 } from '@amsterdam/ee-ads-rhf';
 import { zodResolver } from '@hookform/resolvers/zod';
 import LoadingOverlay from '../../components/preloaders/LoadingOverlay/LoadingOverlay';
-import AmsterdamTicTacToeLoader from '../../components/preloaders/AmsterdamTicTacToeLoader/AmsterdamTicTacToeLoader';
 import contactFormSchema, { ContactFormData } from './schema';
 
 // This is a simple React Hook Form example that validates using a Zod schema
@@ -122,7 +122,7 @@ const ContactForm = () => {
           {/* Fake loader to simulate API request */}
           {form.formState.isSubmitting && (
             <LoadingOverlay>
-              <AmsterdamTicTacToeLoader />
+              <AmsterdamTicTacToeLoader label="Bezig met verzenden" />
             </LoadingOverlay>
           )}
 

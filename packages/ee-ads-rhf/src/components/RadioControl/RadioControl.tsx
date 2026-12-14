@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   ErrorMessage,
   FieldSet,
@@ -32,12 +26,11 @@ export type RadioControlProps<TFieldValues extends FieldValues = FieldValues> =
       hideErrorMessage?: boolean;
       shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
       registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-      attributes?: ComponentPropsWithoutRef<'input'>;
       columns?: number;
     };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-interface RadioControlComponent extends ForwardRefExoticComponent<any> {
+interface RadioControlComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: RadioControlProps<TFieldValues> & {
       ref?: Ref<HTMLInputElement>;

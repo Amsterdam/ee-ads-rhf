@@ -60,11 +60,6 @@ const meta = {
       description:
         'Whether this control is nested inside a FieldSet. Shows the label in a lighter style.',
     },
-    attributes: {
-      control: 'object',
-      description:
-        'Generic input props, for example, `className`, to apply to the design-system form field component',
-    },
   },
 } satisfies Meta<typeof DateControl>;
 

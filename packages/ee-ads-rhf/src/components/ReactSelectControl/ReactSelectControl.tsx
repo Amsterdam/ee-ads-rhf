@@ -1,10 +1,4 @@
-import {
-  ComponentPropsWithoutRef,
-  forwardRef,
-  ForwardRefExoticComponent,
-  ReactElement,
-  Ref,
-} from 'react';
+import { ComponentPropsWithoutRef, forwardRef, ReactElement, Ref } from 'react';
 import {
   Controller,
   Path,
@@ -24,32 +18,34 @@ import { ReactSelectValue } from './types';
 import { FormControlBase, SelectOption } from '../../types';
 import { SelectInstance } from 'react-select';
 
-export type ReactSelectControlProps<TFieldValues extends FieldValues> =
-  FormControlBase<TFieldValues> &
-    ComponentPropsWithoutRef<'div'> & {
-      label: string;
-      description?: React.ReactNode;
-      options?: SelectOption[];
-      isMulti?: boolean;
-      required?: boolean;
-      disabled?: boolean;
-      wrapperProps?: ComponentPropsWithoutRef<'div'>;
-      hideFieldError?: boolean;
-      hideErrorMessage?: boolean;
-      inputProps?: Omit<
-        ComponentPropsWithoutRef<typeof SelectInput>,
-        'value' | 'onChange' | 'options'
-      >;
-      shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
-      registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
-    };
+export type ReactSelectControlRef =
+  SelectInstance<SelectOption, false> | SelectInstance<SelectOption, true>;
 
-interface ReactSelectControlComponent
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  extends ForwardRefExoticComponent<any> {
+export type ReactSelectControlProps<TFieldValues extends FieldValues> =
+  FormControlBase<TFieldValues> & {
+    id?: string;
+    label: string;
+    description?: React.ReactNode;
+    options?: SelectOption[];
+    isMulti?: boolean;
+    required?: boolean;
+    disabled?: boolean;
+    wrapperProps?: ComponentPropsWithoutRef<'div'>;
+    hideFieldError?: boolean;
+    hideErrorMessage?: boolean;
+    inputProps?: Omit<
+      ComponentPropsWithoutRef<typeof SelectInput>,
+      'value' | 'onChange' | 'options'
+    >;
+    shouldShow?: boolean | ((watch: UseFormWatch<TFieldValues>) => boolean);
+    registerOptions?: RegisterOptions<TFieldValues, Path<TFieldValues>>;
+  };
+
+interface ReactSelectControlComponent {
+  displayName?: string;
   <TFieldValues extends FieldValues = FieldValues>(
     props: ReactSelectControlProps<TFieldValues> & {
-      ref?: Ref<HTMLInputElement>;
+      ref?: Ref<ReactSelectControlRef | null>;
     },
   ): ReactElement | null;
 }
@@ -74,7 +70,7 @@ export const ReactSelectControl = forwardRef(function ReactSelectControl<
     shouldShow = true,
     inFieldSet,
   }: ReactSelectControlProps<TFieldValues>,
-  ref: Ref<SelectInstance<SelectOption> | null>,
+  ref: Ref<ReactSelectControlRef | null>,
 ) {
   const { control, watch } = useFormContext<TFieldValues>();
   const isVisible =

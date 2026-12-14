@@ -8,6 +8,7 @@ import Select, {
 import ClearIndicator from '../ClearIndicator/ClearIndicator';
 import DropdownIndicator from '../DropdownIndicator/DropdownIndicator';
 import Input from '../Input/Input';
+import clsx from 'clsx';
 import { ReactSelectValue } from '../../types';
 import { SelectOption } from '../../../../types';
 import './SelectInput.scss';
@@ -47,6 +48,7 @@ const SelectInput = <IsMulti extends boolean = false>({
   menuPortalTarget = document.body,
   ref,
   error,
+  className,
   onChange,
   onBlur,
   ...eventHandlers
@@ -60,7 +62,7 @@ const SelectInput = <IsMulti extends boolean = false>({
     aria-errormessage={error}
     aria-invalid={!!error}
     customAriaDescribedBy={customAriaDescribedBy}
-    className="react-select__container"
+    className={clsx('react-select__container', className)}
     classNamePrefix="react-select"
     components={{
       // Override these components to use ADS SVG icons

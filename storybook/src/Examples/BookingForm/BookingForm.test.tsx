@@ -121,9 +121,9 @@ describe('Examples / BookingForm', () => {
     await user.click(screen.getByRole('button', { name: /volgende/i }));
     await user.click(screen.getByRole('button', { name: /verzenden/i }));
 
-    expect(
-      screen.getByRole('status', { name: /bezig met verzenden/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(
+      /bezig met verzenden/i,
+    );
 
     await act(async () => {
       await vi.runOnlyPendingTimersAsync();

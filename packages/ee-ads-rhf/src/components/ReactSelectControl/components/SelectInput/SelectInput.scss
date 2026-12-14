@@ -84,6 +84,12 @@
 .react-select__clear-indicator {
   box-sizing: border-box;
   display: flex;
+  /* Tighter spacing on the side of the separator */
+  padding-inline-end: calc(var(--ams-text-input-padding-inline) * 0.5);
+}
+
+.react-select__dropdown-indicator {
+  padding-inline-start: calc(var(--ams-text-input-padding-inline) * 0.5);
 }
 
 .react-select__indicator-separator {
