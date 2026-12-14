@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.0.9](https://github.com/Amsterdam/ee-ads-rhf/compare/ee-ads-rhf-v0.0.8...ee-ads-rhf-v0.0.9) (2026-12-14)
+
+
+### Features
+
+* add AmsterdamTicTacToeLoader component with styles and tests ([2572819](https://github.com/Amsterdam/ee-ads-rhf/commit/25728196217413ea3fc60834a812c36c414178f8))
+* add multi-select ref forwarding to ReactSelectControl component and update type definitions ([b1d6b12](https://github.com/Amsterdam/ee-ads-rhf/commit/b1d6b127c4402edb4be8dde276431d972e1b6e14))
+* enhance AmsterdamCrossSpinner accessibility and add typecheck script ([ce2162c](https://github.com/Amsterdam/ee-ads-rhf/commit/ce2162ccf7dcb7337648f5a7e634489f0fe7622e))
+* simplify DateControlProps and SelectControlProps by removing redundant ComponentPropsWithoutRef ([e5e5acd](https://github.com/Amsterdam/ee-ads-rhf/commit/e5e5acd02d22a7eb4de00a42d2bdfaa8ee39f3b6))
+* update AmsterdamCrossSpinner for improved accessibility and styling; add tests for visually hidden label ([d74cb81](https://github.com/Amsterdam/ee-ads-rhf/commit/d74cb81f7ad048f7e6c89b51eee6067bca0a40a9))
+
 ## [0.0.8](https://github.com/Amsterdam/ee-ads-rhf/compare/ee-ads-rhf-v0.0.7...ee-ads-rhf-v0.0.8) (2026-09-18)
 
 
